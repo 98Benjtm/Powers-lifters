@@ -6,7 +6,7 @@ public class Socio {
     private String telefono;
 
 
-    public Socio(String rut, String nombreCompleto, String Telefono) {
+    public Socio(String rut, String nombreCompleto, String telefono) {
         setRut(rut);
         setNombreCompleto(nombreCompleto);
         setTelefono(telefono);

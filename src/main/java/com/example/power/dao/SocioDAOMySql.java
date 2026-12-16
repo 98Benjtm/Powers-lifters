@@ -9,10 +9,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SocioDAOMySql extends SocioDAO {
+public class SocioDAOMySql implements SocioDAO {
 
     @Override
-    public boolean guardar (Socio socio) throws SQLException {
+    public boolean guardar (Socio socio) {
         String sql = "INSERT INTO socio (codigo, descripcion) VALUES (?, ?)";
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)){
