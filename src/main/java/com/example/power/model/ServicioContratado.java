@@ -45,7 +45,10 @@ public abstract class ServicioContratado {
     }
 
     public void setNombreServicio(String nombreServicio) {
-        this.nombreServicio = nombreServicio;
+        if(nombreServicio == null || nombreServicio.trim().isEmpty()){
+            throw new IllegalArgumentException("EL NOMBRE DEL SERVICIO ES OBLIGATORIO");
+        }
+        this.nombreServicio = nombreServicio.trim();
     }
 
     public int getDuracionSemanas() {
@@ -53,6 +56,9 @@ public abstract class ServicioContratado {
     }
 
     public void setDuracionSemanas(int duracionSemanas) {
+        if(duracionSemanas < 1 || duracionSemanas > 52){
+            throw new IllegalArgumentException("LA DURACION DEBE ESTAR ENTRE 1 Y 52 SEMANAS,");
+        }
         this.duracionSemanas = duracionSemanas;
     }
 
@@ -61,6 +67,12 @@ public abstract class ServicioContratado {
     }
 
     public void setHorarioPreferente(String horarioPreferente) {
+        if (horarioPreferente == null ||
+                (!horarioPreferente.equalsIgnoreCase("Mañana") &&
+                        !horarioPreferente.equalsIgnoreCase("Tarde") &&
+                        !horarioPreferente.equalsIgnoreCase("Noche"))) {
+            throw new IllegalArgumentException("El horario debe ser Mañana, Tarde o Noche.");
+        }
         this.horarioPreferente = horarioPreferente;
     }
 
@@ -69,6 +81,13 @@ public abstract class ServicioContratado {
     }
 
     public void setEstado(String estado) {
+        if (estado == null ||
+                (!estado.equalsIgnoreCase("Solicitado") &&
+                        !estado.equalsIgnoreCase("Confirmado") &&
+                        !estado.equalsIgnoreCase("En curso") &&
+                        !estado.equalsIgnoreCase("Finalizado"))) {
+            throw new IllegalArgumentException("Estado inválido.");
+        }
         this.estado = estado;
     }
 
@@ -77,6 +96,9 @@ public abstract class ServicioContratado {
     }
 
     public void setSocio(Socio socio) {
+        if (socio == null){
+            throw new IllegalArgumentException("DEBE ASOCIAR UN SOCIO AL SEVIOCIO QUE IMPLETOMENTO");
+        }
         this.socio = socio;
     }
 }
