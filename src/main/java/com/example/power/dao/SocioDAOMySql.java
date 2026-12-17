@@ -1,7 +1,6 @@
 package com.example.power.dao;
 
 import com.example.power.model.Socio;
-import com.example.power.util.ConexionBD;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -12,10 +11,10 @@ import java.util.List;
 public class SocioDAOMySql implements SocioDAO {
 
     @Override
-    public boolean guardar (Socio socio) {
-        String sql = "INSERT INTO socio (codigo, descripcion) VALUES (?, ?)";
+    public boolean guardar(Socio socio) {
+        String sql = "INSERT INTO socio (rut, nombre_completo, telefono) VALUES (?, ?, ?)";
         try (Connection conn = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conn.prepareStatement(sql)){
+             PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, socio.getRut());
             ps.setString(2, socio.getNombreCompleto());
@@ -25,11 +24,11 @@ public class SocioDAOMySql implements SocioDAO {
         } catch (SQLException e) {
             throw new RuntimeException("Error al guardar el socio: " + e.getMessage(), e);
         }
-
     }
+
     @Override
-    public Socio buscarPorRut(String rut){
-        String sql = "SELECT rut, nombre_completo, telefono FROM socio WHERE rut=?";
+    public Socio buscarPorRut(String rut) {
+        String sql = "SELECT rut, nombre_completo, telefono FROM socio WHERE rut = ?";
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -41,7 +40,6 @@ public class SocioDAOMySql implements SocioDAO {
                             rs.getString("nombre_completo"),
                             rs.getString("telefono")
                     );
-
                 }
             }
             return null;
@@ -85,11 +83,22 @@ public class SocioDAOMySql implements SocioDAO {
             ps.setString(3, socio.getRut());
             return ps.executeUpdate() > 0;
 
-
         } catch (SQLException e) {
             throw new RuntimeException("Error al actualizar el socio: " + e.getMessage(), e);
         }
     }
 
+    @Override
+    public boolean eliminar(String rut) {
+        String sql = "DELETE FROM socio WHERE rut = ?";
+        try (Connection conn = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
 
+            ps.setString(1, rut);
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al eliminar el socio: " + e.getMessage(), e);
+        }
+    }
 }

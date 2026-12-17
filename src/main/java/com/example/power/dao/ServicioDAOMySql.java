@@ -5,7 +5,7 @@ import com.example.power.model.EntrenamientoPersonal;
 import com.example.power.model.EvaluacionNutricional;
 import com.example.power.model.ServicioContratado;
 import com.example.power.model.Socio;
-import com.example.power.util.ConexionBD;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

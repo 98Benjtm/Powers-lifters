@@ -2,6 +2,7 @@ package com.example.power.repository;
 
 import com.example.power.dao.ServicioDAO;
 import com.example.power.dao.SocioDAO;
+import com.example.power.dao.SocioDAOMySql;
 import com.example.power.model.Reprogramable;
 import com.example.power.model.ServicioContratado;
 import com.example.power.model.Socio;
@@ -12,7 +13,7 @@ public class ServicioRepository {
     private final ServicioDAO servicioDAO;
     private final SocioDAO socioDAO;
 
-    public ServicioRepository(ServicioDAO servicioDAO, SocioDAO socioDAO) {
+    public ServicioRepository(ServicioDAO servicioDAO, SocioDAOMySql socioDAO) {
         this.servicioDAO = servicioDAO;
         this.socioDAO = socioDAO;
     }
@@ -37,7 +38,7 @@ public class ServicioRepository {
         return servicioDAO.buscarPorCodigo(codigo);
     }
 
-    public boolean actualizarServicio(ServicioContratado servicio) {
+    public boolean actualizarServicio(ServicioContratado servicio) throws SQLException {
         if (socioDAO.buscarPorRut(servicio.getSocio().getRut()) == null) {
             socioDAO.guardar(servicio.getSocio());
         } else {
@@ -78,11 +79,11 @@ public class ServicioRepository {
         return costoBase;
     }
 
-    public List<Socio> listarSocios() {
+    public List<Socio> listarSocios() throws SQLException {
         return socioDAO.listarTodos();
     }
 
-    public Socio buscarSocioPorRut(String rut) {
+    public Socio buscarSocioPorRut(String rut) throws SQLException {
         return socioDAO.buscarPorRut(rut);
     }
 }

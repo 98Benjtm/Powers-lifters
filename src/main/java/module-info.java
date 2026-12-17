@@ -9,5 +9,5 @@ module com.example.power {
     exports com.example.power;
     exports com.example.power.model;
     exports com.example.power.dao;
-    exports com.example.power.util;
+    exports com.example.power.repository;
 }
