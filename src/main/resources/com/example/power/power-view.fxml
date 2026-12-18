@@ -1,13 +1,225 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane prefHeight="720.0" prefWidth="1200.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.power.PowerController">
 
-</AnchorPane>
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+            <VBox spacing="2">
+                <Label text="POWER LIFTERS — GESTIÓN DE SERVICIOS"/>
+                <Label text="Socios, servicios contratados, horarios y descuentos"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblDescuentoInfo" text="Descuento 3+ servicios: 10%"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="16" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="10" right="16" bottom="10" left="16"/>
+            </padding>
+
+            <ScrollPane fitToWidth="true" prefWidth="360" minWidth="330" hbarPolicy="NEVER">
+                <content>
+                    <VBox spacing="10">
+                        <padding>
+                            <Insets top="8" right="10" bottom="10" left="8"/>
+                        </padding>
+
+                        <Label text="Datos del Servicio"/>
+
+                        <GridPane hgap="8" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="110" prefWidth="115"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtCodigo" promptText="CG-0001 / EP-0001 / EN-0001"
+                                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Tipo Servicio:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbTipoServicio" maxWidth="Infinity" promptText="Seleccionar..."
+                                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Nombre Servicio:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtNombreServicio" promptText="Ej: Spinning Mañana"
+                                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Semanas (1-52):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <Spinner fx:id="spnSemanas" editable="true" maxWidth="Infinity"
+                                     GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Horario:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbHorario" maxWidth="Infinity" promptText="Seleccionar..."
+                                      GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbEstado" maxWidth="Infinity"
+                                      GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <!-- Campos específicos de CLASE GRUPAL (CG-) -->
+                        <VBox fx:id="boxClaseGrupal" spacing="8" visible="false" managed="false">
+                            <Separator/>
+                            <Label text="Detalles Clase Grupal"/>
+                            <GridPane hgap="8" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="110" prefWidth="115"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <Label text="Cupo (5-30):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Spinner fx:id="spnCupo" editable="true" maxWidth="Infinity"
+                                         GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Disciplina:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbDisciplina" maxWidth="Infinity" promptText="Seleccionar..."
+                                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- Campos específicos de ENTRENAMIENTO PERSONAL (EP-) -->
+                        <VBox fx:id="boxEntrenamiento" spacing="8" visible="false" managed="false">
+                            <Separator/>
+                            <Label text="Detalles Entrenamiento Personal"/>
+                            <GridPane hgap="8" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="110" prefWidth="115"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <Label text="Sesiones/Sem (1-5):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Spinner fx:id="spnSesiones" editable="true" maxWidth="Infinity"
+                                         GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Nivel:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbNivel" maxWidth="Infinity" promptText="Seleccionar..."
+                                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- Campos específicos de EVALUACION NUTRICIONAL (EN-) -->
+                        <VBox fx:id="boxNutricion" spacing="8" visible="false" managed="false">
+                            <Separator/>
+                            <Label text="Detalles Evaluación Nutricional"/>
+                            <GridPane hgap="8" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="110" prefWidth="115"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <Label text="Controles (1-6):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Spinner fx:id="spnControles" editable="true" maxWidth="Infinity"
+                                         GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Tipo Plan:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbTipoPlan" maxWidth="Infinity" promptText="Seleccionar..."
+                                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            </GridPane>
+                        </VBox>
+
+                        <Separator/>
+                        <Label text="Datos del Socio"/>
+
+                        <GridPane hgap="8" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="110" prefWidth="115"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="RUT Socio:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtRutSocio" promptText="Ej: 12.345.678-9"
+                                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Nombre Socio:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtNombreSocio" promptText="Nombre completo"
+                                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Teléfono:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtTelefonoSocio" promptText="Ej: 912345678"
+                                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <HBox spacing="8">
+                            <Button fx:id="btnGuardar" text="Guardar"
+                                    onAction="#onGuardarServicio" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <Button fx:id="btnActualizar" text="Actualizar"
+                                    onAction="#onActualizarServicio" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <Button fx:id="btnLimpiar" text="Limpiar"
+                                    onAction="#onLimpiarCampos"/>
+                        </HBox>
+
+                        <Separator/>
+
+                        <Label text="Reprogramar Horario"/>
+                        <HBox spacing="8">
+                            <ComboBox fx:id="cmbNuevoHorario" promptText="Nuevo horario..." HBox.hgrow="ALWAYS"
+                                      maxWidth="Infinity"/>
+                            <Button fx:id="btnReprogramar" text="Reprogramar"
+                                    onAction="#onReprogramarServicio"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <VBox spacing="12" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Servicios Registrados"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtBuscar" prefWidth="200" promptText="Buscar código, RUT o socio..."/>
+                    <ComboBox fx:id="cmbFiltroTipo" prefWidth="185" promptText="Todos los tipos"/>
+                    <Button fx:id="btnRefrescar" text="Refrescar"
+                            onAction="#onRefrescarTabla"/>
+                    <Button fx:id="btnEliminar" text="Eliminar"
+                            onAction="#onEliminarServicio"/>
+                </HBox>
+
+                <TableView fx:id="tblServicios" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" prefWidth="80" text="Código"/>
+                        <TableColumn fx:id="colTipo" prefWidth="150" text="Tipo Servicio"/>
+                        <TableColumn fx:id="colNombre" prefWidth="125" text="Nombre"/>
+                        <TableColumn fx:id="colSemanas" prefWidth="65" text="Sem."/>
+                        <TableColumn fx:id="colHorario" prefWidth="75" text="Horario"/>
+                        <TableColumn fx:id="colEstado" prefWidth="85" text="Estado"/>
+                        <TableColumn fx:id="colRut" prefWidth="95" text="RUT Socio"/>
+                        <TableColumn fx:id="colSocio" prefWidth="125" text="Socio"/>
+                        <TableColumn fx:id="colCosto" prefWidth="85" text="Costo"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets top="8" right="16" bottom="8" left="16"/>
+            </padding>
+            <Label fx:id="lblEstado" text="Listo"/>
+        </HBox>
+    </bottom>
+</BorderPane>

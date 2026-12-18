@@ -18,12 +18,11 @@ public class EvaluacionNutricional extends ServicioContratado{
     @Override
     public int calcularCosto() {
         int costo = 25000 + (12000 * cantidadControles);
-        if(tipoPlan.equals("DEPOTISTA")){
+        if(tipoPlan.equals("DEPORTISTA")){
             costo += 10000;
         }
         return costo;
     }
-
 
     @Override
     public String getTipo() {
@@ -50,7 +49,7 @@ public class EvaluacionNutricional extends ServicioContratado{
                 (!tipoPlan.equalsIgnoreCase("Deportivo") &&
                         !tipoPlan.equalsIgnoreCase("Reducción de peso") &&
                         !tipoPlan.equalsIgnoreCase("Mantención"))) {
-            throw new IllegalArgumentException("EL TIPO DE PLAN DEBE SER DEPOORTIVO, REDUCCION DE PESO O MANTENCION.");
+            throw new IllegalArgumentException("EL TIPO DE PLAN DEBE SER DEPORTIVO, REDUCCION DE PESO O MANTENCION.");
         }
         this.tipoPlan = tipoPlan;
     }

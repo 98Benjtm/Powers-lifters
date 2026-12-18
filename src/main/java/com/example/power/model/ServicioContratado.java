@@ -1,7 +1,5 @@
 package com.example.power.model;
 
-import javafx.css.Match;
-
 public abstract class ServicioContratado {
     public final String codigo;
     private String nombreServicio;
@@ -22,19 +20,17 @@ public abstract class ServicioContratado {
         setSocio(socio);
         this.estado = "Solicitado";
     }
+
     public abstract int calcularCosto();
 
-    public int calcularCosto(double porcentajeDescuento){
+    public int calcularCosto(double porcentajeDescuento) {
         if (porcentajeDescuento < 0 || porcentajeDescuento > 100) {
             throw new IllegalArgumentException("Porcentaje descuento deve ser entre 0 e 100.");
         }
         return (int) Math.round(calcularCosto() * (1 - porcentajeDescuento / 100.0));
     }
 
-
-    public  abstract  String getTipo();
-
-
+    public abstract String getTipo();
 
     public String getCodigo() {
         return codigo;
@@ -45,7 +41,7 @@ public abstract class ServicioContratado {
     }
 
     public void setNombreServicio(String nombreServicio) {
-        if(nombreServicio == null || nombreServicio.trim().isEmpty()){
+        if (nombreServicio == null || nombreServicio.trim().isEmpty()) {
             throw new IllegalArgumentException("EL NOMBRE DEL SERVICIO ES OBLIGATORIO");
         }
         this.nombreServicio = nombreServicio.trim();
@@ -56,7 +52,7 @@ public abstract class ServicioContratado {
     }
 
     public void setDuracionSemanas(int duracionSemanas) {
-        if(duracionSemanas < 1 || duracionSemanas > 52){
+        if (duracionSemanas < 1 || duracionSemanas > 52) {
             throw new IllegalArgumentException("LA DURACION DEBE ESTAR ENTRE 1 Y 52 SEMANAS,");
         }
         this.duracionSemanas = duracionSemanas;
@@ -96,10 +92,13 @@ public abstract class ServicioContratado {
     }
 
     public void setSocio(Socio socio) {
-        if (socio == null){
+        if (socio == null) {
             throw new IllegalArgumentException("DEBE ASOCIAR UN SOCIO AL SEVIOCIO QUE IMPLETOMENTO");
         }
         this.socio = socio;
     }
-}
 
+    public String getHorario() {
+        return horarioPreferente;
+    }
+}

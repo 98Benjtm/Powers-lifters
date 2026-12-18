@@ -8,13 +8,13 @@ public class ClaseGrupal extends  ServicioContratado implements Reprogramable{
         super(codigo, nombreServicio, duracionSemanas, horarioPreferente, socio);
         setCupo(cupo);
         setDisciplina(disciplina);
-    }
 
+    }
 
     @Override
     public int calcularCosto() {
         int costo = 4000 * getDuracionSemanas();
-        if (disciplina.equalsIgnoreCase("Spinning"));{
+        if (disciplina.equalsIgnoreCase("Spinning")){
             costo += 6000;
         }
         return costo;
